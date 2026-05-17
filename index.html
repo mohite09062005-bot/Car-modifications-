@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TurboX Garage | Car Modification Company</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#0a0a0a;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    header{
+      width:100%;
+      position:fixed;
+      top:0;
+      left:0;
+      z-index:1000;
+      background:rgba(0,0,0,0.85);
+      backdrop-filter:blur(8px);
+      padding:18px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      border-bottom:1px solid rgba(255,255,255,0.1);
+    }
+
+    .logo{
+      font-size:30px;
+      font-weight:700;
+      color:#ff2e2e;
+      letter-spacing:1px;
+    }
+
+    nav a{
+      color:white;
+      text-decoration:none;
+      margin-left:28px;
+      font-size:16px;
+      transition:0.3s;
+    }
+
+    nav a:hover{
+      color:#ff2e2e;
+    }
+
+    .hero{
+      height:100vh;
+      background:linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.8)),url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:0 10%;
+    }
+
+    .hero-content h1{
+      font-size:72px;
+      margin-bottom:20px;
+      line-height:1.1;
+      animation:slideDown 1s ease;
+    }
+
+    .hero-content span{
+      color:#ff2e2e;
+    }
+
+    .hero-content p{
+      font-size:18px;
+      max-width:750px;
+      margin:auto;
+      margin-bottom:30px;
+      color:#ddd;
+      animation:fadeIn 2s ease;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:14px 34px;
+      background:#ff2e2e;
+      color:white;
+      text-decoration:none;
+      border-radius:50px;
+      font-weight:600;
+      transition:0.4s;
+      box-shadow:0 0 20px rgba(255,46,46,0.4);
+    }
+
+    .btn:hover{
+      background:white;
+      color:#111;
+      transform:translateY(-4px);
+    }
+
+    section{
+      padding:100px 8%;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h2{
+      font-size:42px;
+      color:#ff2e2e;
+      margin-bottom:10px;
+    }
+
+    .section-title p{
+      color:#bbb;
+      max-width:700px;
+      margin:auto;
+    }
+
+    .services{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+
+    .service-card{
+      background:#141414;
+      padding:35px;
+      border-radius:20px;
+      transition:0.4s;
+      border:1px solid rgba(255,255,255,0.08);
+    }
+
+    .service-card:hover{
+      transform:translateY(-10px);
+      background:#1d1d1d;
+      box-shadow:0 0 30px rgba(255,46,46,0.2);
+    }
+
+    .service-card h3{
+      margin:20px 0;
+      color:#ff2e2e;
+    }
+
+    .service-card p{
+      color:#ccc;
+      line-height:1.7;
+    }
+
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:20px;
+    }
+
+    .gallery img{
+      width:100%;
+      height:280px;
+      object-fit:cover;
+      border-radius:20px;
+      transition:0.4s;
+    }
+
+    .gallery img:hover{
+      transform:scale(1.05);
+    }
+
+    .stats{
+      background:#111;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:30px;
+      text-align:center;
+    }
+
+    .stat-box{
+      padding:40px 20px;
+      border-radius:20px;
+      background:#1a1a1a;
+    }
+
+    .stat-box h3{
+      font-size:52px;
+      color:#ff2e2e;
+      margin-bottom:10px;
+    }
+
+    .stat-box p{
+      color:#ccc;
+    }
+
+    .testimonial-section{
+      background:#101010;
+    }
+
+    .testimonials{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:30px;
+    }
+
+    .testimonial{
+      background:#1b1b1b;
+      padding:30px;
+      border-radius:20px;
+      border-left:5px solid #ff2e2e;
+    }
+
+    .testimonial p{
+      color:#ddd;
+      line-height:1.8;
+      margin-bottom:15px;
+    }
+
+    .testimonial h4{
+      color:#ff2e2e;
+    }
+
+    .contact{
+      text-align:center;
+    }
+
+    form{
+      max-width:700px;
+      margin:auto;
+      display:flex;
+      flex-direction:column;
+      gap:20px;
+    }
+
+    form input,
+    form textarea{
+      padding:16px;
+      border:none;
+      border-radius:12px;
+      background:#1c1c1c;
+      color:white;
+      font-size:16px;
+    }
+
+    form textarea{
+      height:140px;
+      resize:none;
+    }
+
+    footer{
+      background:#000;
+      text-align:center;
+      padding:25px;
+      color:#aaa;
+      border-top:1px solid rgba(255,255,255,0.1);
+    }
+
+    .floating-btn{
+      position:fixed;
+      bottom:25px;
+      right:25px;
+      background:#ff2e2e;
+      width:55px;
+      height:55px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      border-radius:50%;
+      cursor:pointer;
+      box-shadow:0 0 20px rgba(255,46,46,0.5);
+      transition:0.3s;
+    }
+
+    .floating-btn:hover{
+      transform:scale(1.1);
+    }
+
+    @keyframes slideDown{
+      from{
+        opacity:0;
+        transform:translateY(-40px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+      }
+      to{
+        opacity:1;
+      }
+    }
+
+    @media(max-width:768px){
+      .hero-content h1{
+        font-size:48px;
+      }
+
+      nav{
+        display:none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">TurboX Garage</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Ultimate <span>Car Modification</span> Experience</h1>
+      <p>
+        TurboX Garage transforms ordinary cars into powerful machines with premium body kits,
+        performance tuning, luxury interiors, custom lighting, and racing upgrades.
+      </p>
+      <a href="#services" class="btn">Explore Services</a>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="section-title">
+      <h2>Our Services</h2>
+      <p>Professional car modification services with world-class technology and expert engineers.</p>
+    </div>
+
+    <div class="services">
+      <div class="service-card">
+        <h3>Performance Tuning</h3>
+        <p>Boost engine power, acceleration, and speed with advanced ECU remapping and turbo upgrades.</p>
+      </div>
+
+      <div class="service-card">
+        <h3>Body Kits</h3>
+        <p>Install sporty bumpers, spoilers, diffusers, and aerodynamic body kits for aggressive styling.</p>
+      </div>
+
+      <div class="service-card">
+        <h3>Custom Interiors</h3>
+        <p>Luxury leather seats, ambient lighting, premium music systems, and futuristic dashboards.</p>
+      </div>
+
+      <div class="service-card">
+        <h3>Alloy Wheels</h3>
+        <p>Upgrade your car with premium alloy wheels and high-performance tires for better handling.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="section-title">
+      <h2>Modification Gallery</h2>
+      <p>Take a look at some of our latest premium car transformation projects.</p>
+    </div>
+
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1200&auto=format&fit=crop" alt="Car 1">
+      <img src="https://images.unsplash.com/photo-1494905998402-395d579af36f?q=80&w=1200&auto=format&fit=crop" alt="Car 2">
+      <img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?q=80&w=1200&auto=format&fit=crop" alt="Car 3">
+      <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?q=80&w=1200&auto=format&fit=crop" alt="Car 4">
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat-box">
+      <h3 id="cars">0</h3>
+      <p>Cars Modified</p>
+    </div>
+
+    <div class="stat-box">
+      <h3 id="clients">0</h3>
+      <p>Happy Clients</p>
+    </div>
+
+    <div class="stat-box">
+      <h3 id="awards">0</h3>
+      <p>Awards Won</p>
+    </div>
+
+    <div class="stat-box">
+      <h3 id="years">0</h3>
+      <p>Years Experience</p>
+    </div>
+  </section>
+
+  <section class="testimonial-section" id="reviews">
+    <div class="section-title">
+      <h2>Client Reviews</h2>
+      <p>What our customers say about TurboX Garage.</p>
+    </div>
+
+    <div class="testimonials">
+      <div class="testimonial">
+        <p>
+          “Amazing work! My car now looks like a supercar. The interior customization was perfect.”
+        </p>
+        <h4>— Rahul Patil</h4>
+      </div>
+
+      <div class="testimonial">
+        <p>
+          “Best car modification company. Professional team and excellent finishing quality.”
+        </p>
+        <h4>— Sneha Jadhav</h4>
+      </div>
+
+      <div class="testimonial">
+        <p>
+          “TurboX upgraded my engine performance and alloy wheels. Incredible driving experience!”
+        </p>
+        <h4>— Aditya Deshmukh</h4>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="section-title">
+      <h2>Contact Us</h2>
+      <p>Book your dream car modification project today.</p>
+    </div>
+
+    <form id="contactForm">
+      <input type="text" placeholder="Enter Your Name" required>
+      <input type="email" placeholder="Enter Your Email" required>
+      <textarea placeholder="Describe Your Car Modification Idea"></textarea>
+      <button type="submit" class="btn">Send Inquiry</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2026 TurboX Garage | Premium Car Modification Company</p>
+  </footer>
+
+  <div class="floating-btn" onclick="scrollToTop()">↑</div>
+
+  <script>
+    const counters = {
+      cars: 1200,
+      clients: 980,
+      awards: 35,
+      years: 12
+    };
+
+    function animateCounter(id, target){
+      let count = 0;
+      const speed = target / 100;
+
+      const interval = setInterval(() => {
+        count += speed;
+
+        if(count >= target){
+          count = target;
+          clearInterval(interval);
+        }
+
+        document.getElementById(id).innerText = Math.floor(count) + '+';
+      },20);
+    }
+
+    window.onload = () => {
+      animateCounter('cars', counters.cars);
+      animateCounter('clients', counters.clients);
+      animateCounter('awards', counters.awards);
+      animateCounter('years', counters.years);
+    }
+
+    function scrollToTop(){
+      window.scrollTo({
+        top:0,
+        behavior:'smooth'
+      });
+    }
+
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      alert('Thank You! Our team will contact you soon.');
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
